@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Tracker Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Menambahkan Google Fonts untuk font yang lebih modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- HEADER & TOTAL BALANCE -->
+      <header class="main-header">
+        <h1>Budget Tracker</h1>
+        <div class="balance-card">
+          <p>Total Balance</p>
+          <h2 id="totalAmount">Rp 0</h2>
+        </div>
+      </header>
+
+      <div class="dashboard-grid">
+        <!-- BAGIAN KIRI: INPUT & FILTER -->
+        <main class="left-panel">
+          <!-- FORM INPUT CARD -->
+          <section class="card">
+            <h3>Add New Transaction</h3>
+            <div class="form-container">
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="title"
+                  placeholder="Transaction title..."
+                />
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="Amount (Rp)..."
+                  min="1"
+                />
+              </div>
+
+              <div class="form-group">
+                <select id="category">
+                  <option value="">Choose Category</option>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                </select>
+              </div>
+
+              <div class="button-group">
+                <button id="submitBtn" class="btn btn-primary">
+                  Add Transaction
+                </button>
+                <button id="exportBtn" class="btn btn-secondary">
+                  Export CSV
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- FILTER & SEARCH CARD -->
+          <section class="card filter-card">
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search transaction..."
+              />
+            </div>
+            <div class="filter-box">
+              <label for="filterCategory">Filter by:</label>
+              <select id="filterCategory">
+                <option value="all">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- LIST TRANSAKSI -->
+          <section class="transaction-section">
+            <h3>History</h3>
+            <div id="transactionList"></div>
+          </section>
+        </main>
+
+        <!-- BAGIAN KANAN: GRAFIK ANALISIS -->
+        <aside class="right-panel">
+          <section class="card chart-card">
+            <h3>Expense Analytics</h3>
+            <div class="chart-wrapper">
+              <canvas id="expenseChart"></canvas>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
